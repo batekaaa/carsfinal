@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Motors - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root{ --font-family: 'Inter',sans-serif; --color-bg-primary:#0a0a0a; --color-bg-secondary:#1a1a1a; --color-text-main:#f0f0f0; --color-accent:#ff3333; --color-border:#333333; }
+        body{font-family:var(--font-family);background:var(--color-bg-primary);color:var(--color-text-main);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+        .card{background:var(--color-bg-secondary);border:1px solid var(--color-border);border-radius:12px;padding:28px;max-width:480px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+        h1{font-size:1.6rem;margin-bottom:8px;color:var(--color-accent)}
+        p.lead{color:#bbb;margin-bottom:18px}
+        label{display:block;font-weight:600;margin-bottom:6px;color:#ccc}
+        input[type="email"], input[type="password"]{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-main);margin-bottom:12px}
+        .row{display:flex;gap:8px}
+        .btn{padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+        .btn-primary{background:var(--color-accent);color:white}
+        .btn-ghost{background:transparent;border:1px solid var(--color-border);color:var(--color-text-main)}
+        .muted{color:#999;font-size:0.9rem;margin-top:10px}
+        .toggle-link{color:var(--color-accent);cursor:pointer;text-decoration:underline}
+        .msg{padding:10px;border-radius:8px;margin-bottom:12px}
+        .msg.error{background:#4a0b0b;color:#ffb3b3}
+        .msg.success{background:#12321a;color:#bff0c6}
+        .small{font-size:0.9rem}
+        .center{text-align:center}
+        a.top-link{color:#ccc;text-decoration:none;display:inline-block;margin-bottom:12px}
+    </style>
+</head>
+<body>
+    <main class="card" role="main" aria-labelledby="login-heading">
+        <a href="index.html" class="top-link">← Back to Home</a>
+        <h1 id="login-heading">Login / Register</h1>
+        <p class="lead">Sign in to save favorites, compare cars and access account features.</p>
+
+        <div id="status"></div>
+
+        <form id="auth-form" aria-describedby="auth-desc">
+            <div id="form-mode">
+                <!-- mode-specific fields inserted here -->
+            </div>
+
+            <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" required placeholder="you@example.com" autocomplete="username">
+
+                <label for="password">Password</label>
+                <input id="password" type="password" required placeholder="At least 6 characters" autocomplete="current-password">
+
+                <div id="confirm-wrap" style="display:none">
+                    <label for="confirm">Confirm Password</label>
+                    <input id="confirm" type="password" placeholder="Repeat password" autocomplete="new-password">
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+                <button type="submit" id="submitBtn" class="btn btn-primary">Login</button>
+                <button type="button" id="toggleBtn" class="btn btn-ghost">Switch to Register</button>
+            </div>
+        </form>
+
+        <p class="muted small center" id="auth-desc">Your account is stored locally in your browser for demo purposes only.</p>
+    </main>
+
+    <script>
+        (function(){
+            const form = document.getElementById('auth-form');
+            const emailEl = document.getElementById('email');
+            const passEl = document.getElementById('password');
+            const confirmWrap = document.getElementById('confirm-wrap');
+            const confirmEl = document.getElementById('confirm');
+            const status = document.getElementById('status');
+            const submitBtn = document.getElementById('submitBtn');
+            const toggleBtn = document.getElementById('toggleBtn');
+
+            let mode = 'login'; // or 'register'
+
+            function showMessage(text, type='error'){
+                status.innerHTML = `<div class="msg ${type==='error'?'error':'success'}">${text}</div>`;
+            }
+
+            function clearMessage(){ status.innerHTML = ''; }
+
+            function loadUsers(){
+                try { return JSON.parse(localStorage.getItem('lm_users')||'[]'); }
+                catch(e){ return []; }
+            }
+
+            function saveUsers(users){ localStorage.setItem('lm_users', JSON.stringify(users)); }
+
+            function setAuth(email){ localStorage.setItem('lm_auth', email); }
+
+            function getAuth(){ return localStorage.getItem('lm_auth'); }
+
+            function logout(){ localStorage.removeItem('lm_auth'); }
+
+            function isEmailValid(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+            function switchMode(){
+                mode = (mode === 'login') ? 'register' : 'login';
+                submitBtn.textContent = mode === 'login' ? 'Login' : 'Register';
+                toggleBtn.textContent = mode === 'login' ? 'Switch to Register' : 'Switch to Login';
+                confirmWrap.style.display = mode === 'register' ? 'block' : 'none';
+                clearMessage();
+            }
+
+            toggleBtn.addEventListener('click', switchMode);
+
+            // If already logged in, show quick logout
+            document.addEventListener('DOMContentLoaded', () => {
+                const auth = getAuth();
+                if (auth) {
+                    status.innerHTML = `<div class="msg success">Logged in as <strong>${auth}</strong>. <button id="logoutBtn" class="btn btn-ghost" style="margin-left:8px">Logout</button></div>`;
+                    const lb = document.getElementById('logoutBtn');
+                    if (lb) lb.addEventListener('click', ()=>{ logout(); location.reload(); });
+                }
+            });
+
+            form.addEventListener('submit', (e)=>{
+                e.preventDefault();
+                clearMessage();
+                const email = (emailEl.value||'').trim().toLowerCase();
+                const pass = (passEl.value||'');
+
+                if (!isEmailValid(email)) { showMessage('Enter a valid email address.'); return; }
+                if (pass.length < 6) { showMessage('Password must be at least 6 characters.'); return; }
+
+                const users = loadUsers();
+
+                if (mode === 'register'){
+                    const conf = (confirmEl.value||'');
+                    if (conf !== pass) { showMessage('Passwords do not match.'); return; }
+                    if (users.some(u => u.email === email)) { showMessage('An account with this email already exists.'); return; }
+                    users.push({ email: email, password: pass });
+                    saveUsers(users);
+                    setAuth(email);
+                    showMessage('Registration successful! Redirecting...', 'success');
+                    setTimeout(()=> window.location.href = 'index.html', 900);
+                    return;
+                }
+
+                // login
+                const found = users.find(u => u.email === email && u.password === pass);
+                if (!found) { showMessage('Invalid email or password. If you do not have an account, register first.'); return; }
+                setAuth(email);
+                showMessage('Login successful! Redirecting...', 'success');
+                setTimeout(()=> window.location.href = 'index.html', 700);
+            });
+        })();
+    </script>
+</body>
+</html>

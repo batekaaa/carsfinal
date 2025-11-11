@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luxury Motors — Catalog</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- 1. CSS Variables for Theming --- */
+        :root {
+            /* Dark Mode (Default) */
+            --color-bg-primary: #0a0a0a;
+            --color-bg-secondary: #1a1a1a;
+            --color-text-main: #f0f0f0;
+            --color-text-link: #cccccc;
+            --color-accent: #ff3333; /* Vibrant Red */
+            --color-gold: #FFD700; /* Gold for prices/accents */
+            --color-border: #333333;
+            --color-shadow: rgba(255, 51, 51, 0.4); /* Red Shadow */
+            --font-family: 'Inter', sans-serif;
+            --comparison-bg: #2b0000; /* Darker red background for modal */
+        }
+
+        /* Light Mode Variables */
+        body.light-mode {
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f0f0f0;
+            --color-text-main: #1f1f1f;
+            --color-text-link: #666666;
+            --color-accent: #cc0000;
+            --color-gold: #b39400; 
+            --color-border: #cccccc;
+            --color-shadow: rgba(204, 0, 0, 0.2);
+            --comparison-bg: #ffe6e6; 
+        }
+
+        /* --- 2. Global Styles and Layout --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.5s, color 0.5s, border-color 0.5s, transform 0.3s;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Utility Classes */
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .p-4 { padding: 1rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mt-4 { margin-top: 1rem; }
+
+        /* --- 3. Header and Navigation (Reused from Index) --- */
+        .header {
+            background-color: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px var(--color-shadow);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            margin-right: auto;
+            margin-left: 50px;
+        }
+
+        .nav-menu a {
+            color: var(--color-text-link);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-accent);
+            border-bottom: 2px solid var(--color-accent);
+        }
+        
+        /* Theme Toggle Button (For the top header) */
+        .theme-toggle {
+            background: var(--color-border);
+            color: var(--color-text-main);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--color-accent);
+            color: var(--color-bg-primary);
+        }
+
+        .menu-toggle {
+            display: none; /* Hidden on desktop */
+            background: none;
+            border: none;
+            color: var(--color-text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- 4. Catalog Controls --- */
+        #catalog-controls {
+            padding: 2rem 0 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--color-text-link);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .filter-group select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg-secondary);
+            color: var(--color-text-main);
+            cursor: pointer;
+            appearance: none; /* Remove default arrow */
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="white"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>');
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+        }
+        
+        body.light-mode .filter-group select {
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="black"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>');
+        }
+
+        /* --- 5. Car Grid and Cards --- */
+        #car-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 2rem 0 4rem;
+        }
+
+        .car-card {
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--color-shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--color-shadow);
+            border-color: var(--color-accent);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--color-accent);
+            transition: transform 0.45s cubic-bezier(.2,.9,.2,1), filter 0.35s;
+        }
+
+        /* Entry animation for cards */
+        .car-card {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 360ms ease, transform 360ms cubic-bezier(.2,.9,.2,1);
+        }
+
+        .car-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .car-card:hover .car-image {
+            transform: scale(1.03);
+            filter: brightness(1.05) saturate(1.05);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            margin-bottom: 5px;
+        }
+
+        .car-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--color-border);
+        }
+
+        .spec-item {
+            font-size: 0.9rem;
+            color: var(--color-text-main);
+        }
+
+        .spec-item i {
+            color: var(--color-accent);
+            margin-right: 5px;
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+
+        .card-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-compare {
+            background: none;
+            border: 2px solid var(--color-accent);
+            color: var(--color-accent);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .btn-compare.selected {
+            background-color: var(--color-accent);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-compare:hover:not(.selected) {
+            background-color: var(--color-accent);
+            color: var(--color-bg-primary);
+        }
+
+        .car-description {
+            font-size: 0.95rem;
+            color: var(--color-text-link);
+            margin-bottom: 15px;
+        }
+
+        /* --- 6. Comparison Status Button --- */
+        #compare-status {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #ff8c00; /* Orange */
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.6);
+            display: none; /* Hidden by default */
+            z-index: 100;
+        }
+        
+        #compare-status:hover {
+            transform: scale(1.05);
+            background-color: #ff6a00;
+        }
+
+
+        /* --- 7. Comparison Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--color-bg-secondary);
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid var(--color-accent);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 5px 20px var(--color-shadow);
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            color: var(--color-accent);
+            font-size: 1.8rem;
+            font-weight: 800;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            color: var(--color-text-link);
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px; 
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px dashed var(--color-border);
+        }
+
+        .comparison-table th {
+            width: 30%;
+            background-color: var(--comparison-bg);
+            color: var(--color-text-main);
+            font-weight: 700;
+            border-right: 1px solid var(--color-border);
+        }
+        
+        .comparison-table tr:last-child td,
+        .comparison-table tr:last-child th {
+            border-bottom: none;
+        }
+
+        .comparison-table td:nth-child(2), 
+        .comparison-table td:nth-child(3) {
+            background-color: var(--color-bg-primary);
+            font-weight: 600;
+            color: var(--color-gold);
+            text-align: center;
+        }
+
+        .comparison-table .car-name-header {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            text-align: center !important;
+        }
+        
+        .empty-comparison {
+            text-align: center;
+            padding: 40px;
+            color: var(--color-text-link);
+        }
+
+        /* --- 8. Responsive Adjustments --- */
+        @media (max-width: 1000px) {
+            .comparison-table td, .comparison-table th {
+                padding: 8px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu { display: none; margin-left: 0; }
+            .nav-menu.active { 
+                display: flex; 
+                flex-direction: column; 
+                position: absolute; 
+                top: 60px; left: 0; 
+                width: 100%; 
+                background: var(--color-bg-secondary);
+                z-index: 50;
+            }
+            .menu-toggle { display: block; }
+            .nav-controls { order: -1; }
+
+            #car-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+            .modal-header { font-size: 1.5rem; }
+            
+            .comparison-table thead, .comparison-table tfoot { display: none; }
+            /* Stack comparison table columns on mobile */
+            .comparison-table tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid var(--color-border);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            .comparison-table td, .comparison-table th {
+                display: block;
+                width: 100%;
+                text-align: left !important;
+                border: none;
+                border-bottom: 1px dashed var(--color-border);
+            }
+            .comparison-table th {
+                border-right: none;
+                background-color: var(--comparison-bg);
+            }
+            .comparison-table td:nth-child(2), .comparison-table td:nth-child(3) {
+                text-align: left !important;
+                background-color: var(--color-bg-secondary);
+                color: var(--color-text-main);
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <!-- Navigation Bar (Reused from Index) -->
+    <header class="header">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Luxury Motors</a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="catalog.html">Catalog</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-controls">
+                <button id="themeToggle" class="theme-toggle">
+                    <span id="themeText">Light Mode</span> <i class="fas fa-sun"></i>
+                </button>
+                <button id="menuToggle" class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Catalog Section -->
+    <main class="container">
+        <h1 style="font-size: 3rem; font-weight: 800; color: var(--color-text-main); text-align: center; padding: 40px 0 20px;">
+            Exclusive <span style="color: var(--color-accent);">Car Catalog</span>
+        </h1>
+
+        <!-- Filtering and Sorting Controls -->
+        <div id="catalog-controls" class="p-4">
+            <div class="controls-row">
+                <!-- Search box -->
+                <div class="filter-group" style="flex:1 1 320px;">
+                    <label for="search-input">Search:</label>
+                    <input id="search-input" type="search" placeholder="Search by model, keyword or description..." style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid var(--color-border); background:var(--color-bg-primary); color:var(--color-text-main);">
+                </div>
+                <!-- Filter by Class -->
+                <div class="filter-group">
+                    <label for="filter-select">Filter by Class:</label>
+                    <select id="filter-select">
+                        <option value="all">All Classes</option>
+                        <option value="Supercar">Supercar</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="Sport">Sport</option>
+                    </select>
+                </div>
+                
+                <!-- Sort By -->
+                <div class="filter-group">
+                    <label for="sort-select">Sort By:</label>
+                    <select id="sort-select">
+                        <option value="price_desc">Price (High to Low)</option>
+                        <option value="price_asc">Price (Low to High)</option>
+                        <option value="year_desc">Year (Newest)</option>
+                        <option value="power_desc">Power (HP)</option>
+                        <option value="zero_to_hundred_asc">0-100 km/h (Fastest)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Car Listing Grid -->
+        <div id="car-list">
+            <!-- Car cards will be injected here by JavaScript -->
+            <p style="text-align: center; color: var(--color-text-link);">Loading cars...</p>
+        </div>
+    </main>
+    
+    <!-- Comparison Status Button -->
+    <button id="compare-status" style="display: none;">
+        Compare (0/2)
+    </button>
+
+    <!-- Comparison Modal -->
+    <div id="comparison-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                Comparison Tool
+                <span class="close-btn">&times;</span>
+            </div>
+            <div id="comparison-details">
+                <!-- Comparison table will be injected here -->
+                <div class="empty-comparison">Select two cars to compare their specifications.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Car Data Array (14 cars with detailed specs)
+        const carData = [
+            { id: 1, name: "McLaren 720S", year: 2022, price: 350000, power: 710, zeroToHundred: 2.9, torque: 770, class: "Supercar", description: "The pinnacle of British engineering, offering brutal performance combined with everyday usability.", image: "cars/720s.jpg" },
+            { id: 2, name: "Porsche 911 Turbo S", year: 2023, price: 230000, power: 640, zeroToHundred: 2.7, torque: 800, class: "Sport", description: "The ultimate 911, blending track capability with luxurious comfort and all-wheel drive stability.", image: "cars/911.jpg" },
+            { id: 3, name: "Lamborghini Aventador SVJ", year: 2021, price: 650000, power: 770, zeroToHundred: 2.8, torque: 720, class: "Supercar", description: "A naturally aspirated V12 monster, focused purely on track dominance and breathtaking sound.", image: "cars/aventador.jpg" },
+            { id: 4, name: "Bugatti Chiron", year: 2020, price: 3200000, power: 1500, zeroToHundred: 2.4, torque: 1600, class: "Supercar", description: "The hypercar that rewrote the rules of speed, powered by the legendary W16 quad-turbo engine.", image: "cars/chiron.jpg" },
+            { id: 5, name: "Toyota Land Cruiser 300", year: 2024, price: 110000, power: 409, zeroToHundred: 6.7, torque: 650, class: "SUV", description: "The undisputed king of off-road reliability, offering luxury amenities in an indestructible package.", image: "cars/cruzak.jpg" },
+            { id: 6, name: "Mercedes-AMG G 63", year: 2023, price: 195000, power: 577, zeroToHundred: 4.5, torque: 850, class: "SUV", description: "The iconic boxy SUV, combining aggressive V8 power with military-grade toughness and street presence.", image: "cars/gelik.jpg" },
+            { id: 7, name: "Nissan GT-R Nismo", year: 2020, price: 215000, power: 600, zeroToHundred: 2.8, torque: 652, class: "Sport", description: "Godzilla returns! A precision-engineered track weapon with legendary all-wheel drive handling.", image: "cars/gtr.jpg" },
+            { id: 8, name: "Ferrari LaFerrari", year: 2016, price: 4000000, power: 950, zeroToHundred: 2.6, torque: 900, class: "Supercar", description: "A limited-edition hybrid hypercar, representing the pinnacle of Ferrari's technology and design.", image: "cars/laferrari.jpg" },
+            { id: 9, name: "BMW M3 Competition", year: 2024, price: 95000, power: 503, zeroToHundred: 3.9, torque: 650, class: "Sedan", description: "The quintessential performance sedan, perfectly blending daily comfort with thrilling racetrack capabilities.", image: "cars/m3.jpg" },
+            { id: 10, name: "Ford Mustang Shelby GT500", year: 2022, price: 90000, power: 760, zeroToHundred: 3.5, torque: 847, class: "Sport", description: "The most powerful street-legal Mustang ever built, designed for raw American muscle and straight-line speed.", image: "cars/mustang.jpg" },
+            { id: 11, name: "Tesla Model S Plaid", year: 2023, price: 105000, power: 1020, zeroToHundred: 2.1, torque: 1420, class: "Sedan", description: "The benchmark for electric performance, delivering physics-defying acceleration and technological superiority.", image: "cars/plaid.jpg" },
+            { id: 12, name: "Audi R8 V10 Performance", year: 2022, price: 200000, power: 602, zeroToHundred: 3.1, torque: 560, class: "Supercar", description: "The everyday superhero, featuring a magnificent naturally aspirated V10 engine shared with Lamborghini.", image: "cars/r8.jpg" },
+            { id: 13, name: "Audi RS 7 Sportback", year: 2024, price: 130000, power: 591, zeroToHundred: 3.6, torque: 800, class: "Sedan", description: "A high-performance luxury sedan that combines coupe styling with blistering acceleration and Quattro grip.", image: "cars/rs7.jpg" },
+            { id: 14, name: "Toyota GR Supra", year: 2023, price: 65000, power: 382, zeroToHundred: 4.1, torque: 500, class: "Sport", description: "The legendary Japanese sports car returns, offering sharp handling and a strong connection to its BMW roots.", image: "cars/supra.jpg" }
+        ];
+
+        let selectedCars = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const carListContainer = document.getElementById('car-list');
+            const filterSelect = document.getElementById('filter-select');
+            const sortSelect = document.getElementById('sort-select');
+            const compareStatusBtn = document.getElementById('compare-status');
+            const modal = document.getElementById('comparison-modal');
+            const closeModal = document.querySelector('.close-btn');
+            const comparisonDetails = document.getElementById('comparison-details');
+            
+            // Reused Theme/Menu logic
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            const themeText = document.getElementById('themeText');
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            // --- Theme/Menu Setup ---
+            const updateThemeUI = (isLight) => {
+                themeText.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+                themeToggle.querySelector('i').className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+            };
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                body.classList.add('light-mode');
+                updateThemeUI(true);
+            } else {
+                body.classList.add('dark-mode');
+                updateThemeUI(false);
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isLight = body.classList.contains('light-mode');
+                body.classList.toggle('light-mode', !isLight);
+                body.classList.toggle('dark-mode', isLight);
+                localStorage.setItem('theme', isLight ? 'dark' : 'light');
+                updateThemeUI(!isLight);
+            });
+            
+            menuToggle.addEventListener('click', () => { navMenu.classList.toggle('active'); });
+
+            // --- Car Catalog Logic ---
+
+            /**
+             * Renders the entire car list based on current filters and sort options.
+             */
+            function renderCarList() {
+                // 1. Get current values
+                const filterValue = filterSelect.value;
+                const sortValue = sortSelect.value;
+                const searchValue = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+                // 2. Filter the data (class filter + search text)
+                let filteredCars = carData.filter(car => {
+                    const classMatch = (filterValue === 'all' || car.class === filterValue);
+                    if (!classMatch) return false;
+                    if (!searchValue) return true;
+                    const hay = `${car.name} ${car.description} ${car.class}`.toLowerCase();
+                    return hay.indexOf(searchValue) !== -1;
+                });
+
+                // 3. Sort the data
+                filteredCars.sort((a, b) => {
+                    switch (sortValue) {
+                        case 'price_desc': return b.price - a.price;
+                        case 'price_asc': return a.price - b.price;
+                        case 'year_desc': return b.year - a.year;
+                        case 'power_desc': return b.power - a.power;
+                        case 'zero_to_hundred_asc': return a.zeroToHundred - b.zeroToHundred;
+                        default: return 0;
+                    }
+                });
+
+                // 4. Generate HTML
+                carListContainer.innerHTML = '';
+                if (filteredCars.length === 0) {
+                     carListContainer.innerHTML = `<p style="text-align: center; padding: 50px; color: var(--color-accent);">No cars found matching the current criteria${searchValue ? ' for "' + searchValue + '"' : ''}.</p>`;
+                     return;
+                }
+
+                filteredCars.forEach((car, index) => {
+                    const isSelected = selectedCars.some(c => c.id === car.id);
+                    const card = document.createElement('div');
+                    card.className = 'car-card';
+                    card.innerHTML = `
+                        <img src="${car.image}" alt="${car.name}" class="car-image" onerror="this.onerror=null; this.src='https://placehold.co/600x200/333/fff?text=Image+Missing'">
+                        <div class="card-body">
+                            <h2 class="car-name">${car.name}</h2>
+                            <p class="car-price">$${car.price.toLocaleString()}</p>
+                            <p class="car-description">${car.description}</p>
+                            
+                            <div class="specs-grid">
+                                <div class="spec-item"><i class="fas fa-calendar-alt"></i> Year: <span class="spec-value">${car.year}</span></div>
+                                <div class="spec-item"><i class="fas fa-tachometer-alt"></i> Power: <span class="spec-value">${car.power} HP</span></div>
+                                <div class="spec-item"><i class="fas fa-running"></i> 0-100: <span class="spec-value">${car.zeroToHundred}s</span></div>
+                                <div class="spec-item"><i class="fas fa-cogs"></i> Torque: <span class="spec-value">${car.torque} Nm</span></div>
+                            </div>
+                            
+                            <div class="card-actions">
+                                <button data-car-id="${car.id}" class="btn-compare ${isSelected ? 'selected' : ''}">
+                                    ${isSelected ? 'Remove from Compare' : 'Add to Compare'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    carListContainer.appendChild(card);
+
+                    // Trigger entry animation with a small stagger
+                    requestAnimationFrame(() => {
+                        setTimeout(() => card.classList.add('show'), index * 40);
+                    });
+                });
+                
+                // Attach event listeners to newly created buttons
+                document.querySelectorAll('.btn-compare').forEach(button => {
+                    button.addEventListener('click', handleCompareToggle);
+                });
+            }
+
+            /**
+             * Handles adding or removing a car from the comparison list.
+             */
+            function handleCompareToggle(event) {
+                const carId = parseInt(event.target.dataset.carId);
+                const car = carData.find(c => c.id === carId);
+                const button = event.target;
+                const isSelected = selectedCars.some(c => c.id === carId);
+
+                if (isSelected) {
+                    // Remove car
+                    selectedCars = selectedCars.filter(c => c.id !== carId);
+                    button.classList.remove('selected');
+                    button.textContent = 'Add to Compare';
+                } else {
+                    // Add car
+                    if (selectedCars.length < 2) {
+                        selectedCars.push(car);
+                        button.classList.add('selected');
+                        button.textContent = 'Remove from Compare';
+                    } else {
+                        // User trying to add a third car
+                        alert("You can compare a maximum of 2 cars at a time. Please remove one car first.");
+                        return;
+                    }
+                }
+                
+                updateComparisonStatus();
+            }
+
+            /**
+             * Updates the status button visibility and text.
+             */
+            function updateComparisonStatus() {
+                const count = selectedCars.length;
+                compareStatusBtn.textContent = `Compare (${count}/2)`;
+                
+                if (count > 0) {
+                    compareStatusBtn.style.display = 'block';
+                } else {
+                    compareStatusBtn.style.display = 'none';
+                }
+                
+                // Rerender the list to update all button states visually
+                // (less efficient, but handles all buttons accurately)
+                renderCarList(); 
+            }
+
+            /**
+             * Renders the comparison table inside the modal.
+             */
+            function renderComparisonModal() {
+                if (selectedCars.length === 0) {
+                    comparisonDetails.innerHTML = '<div class="empty-comparison">Select two cars to compare their specifications.</div>';
+                    return;
+                }
+
+                // Define the specs to compare (Label, Data Key, Unit)
+                const specs = [
+                    ["Year", "year", ""],
+                    ["Price", "price", "$"],
+                    ["Power", "power", " HP"],
+                    ["Torque", "torque", " Nm"],
+                    ["0-100 km/h", "zeroToHundred", "s"],
+                    ["Class", "class", ""],
+                    ["Description", "description", ""],
+                ];
+
+                const car1 = selectedCars[0] || {};
+                const car2 = selectedCars[1] || {};
+
+                let html = `
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Specification</th>
+                                <th class="car-name-header">${car1.name || 'Car 1'}</th>
+                                <th class="car-name-header">${car2.name || 'Car 2'}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                specs.forEach(([label, key, unit]) => {
+                    const value1 = car1[key] !== undefined ? (key === 'price' ? car1[key].toLocaleString() : car1[key]) + unit : 'N/A';
+                    const value2 = car2[key] !== undefined ? (key === 'price' ? car2[key].toLocaleString() : car2[key]) + unit : 'N/A';
+                    
+                    // Highlight the 'better' value (e.g., higher power/torque, faster 0-100, lower price)
+                    let class1 = '', class2 = '';
+                    
+                    if (car1[key] !== undefined && car2[key] !== undefined && key !== 'class' && key !== 'description') {
+                        if (key === 'price' || key === 'zeroToHundred') {
+                            // Lower is better
+                            if (car1[key] < car2[key]) class1 = 'style="color: var(--color-accent);"';
+                            if (car2[key] < car1[key]) class2 = 'style="color: var(--color-accent);"';
+                        } else {
+                            // Higher is better (Power, Year, Torque)
+                            if (car1[key] > car2[key]) class1 = 'style="color: var(--color-accent);"';
+                            if (car2[key] > car1[key]) class2 = 'style="color: var(--color-accent);"';
+                        }
+                    }
+
+                    html += `
+                        <tr>
+                            <th>${label}</th>
+                            <td ${class1}>${value1}</td>
+                            <td ${class2}>${value2}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                        </tbody>
+                    </table>
+                    <div style="text-align: right; padding-top: 15px; font-size: 0.9rem; color: var(--color-text-link);">
+                        *Highlighted values indicate the superior specification in the comparison.
+                    </div>
+                `;
+
+                comparisonDetails.innerHTML = html;
+            }
+
+
+            // --- Event Listeners ---
+            filterSelect.addEventListener('change', renderCarList);
+            sortSelect.addEventListener('change', renderCarList);
+            // Search input (live)
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.addEventListener('input', renderCarList);
+
+            // Modal Handlers
+            compareStatusBtn.addEventListener('click', () => {
+                renderComparisonModal();
+                modal.style.display = 'flex';
+            });
+
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+
+            // Initial render
+            renderCarList();
+        });
+    </script>
+</body>
+</html>

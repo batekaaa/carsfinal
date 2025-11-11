@@ -1,0 +1,638 @@
+:root {
+    /* Primary Dark Theme Colors (Graphite & Electric Blue) */
+    --primary-bg: #0F0F0F; /* Anthracite/Near Black - Основной фон */
+    --secondary-bg: #1E1E1E; /* Dark Grey Graphite - Фон панелей/карточек */
+    --accent: #00BFFF; /* Electric Blue (Deep Sky Blue) - Основной акцент */
+    --accent-light: #1E90FF; /* Dodger Blue - Светлый акцент для активных элементов */
+    --text-main: #E0E0E0; /* Silver/Off-White - Основной светлый текст */
+    --text-muted: #888888; /* Medium Grey - Приглушенный текст */
+    --border-color: #333333; /* Darker border lines - Цвет границ */
+    --shadow-color: rgba(0, 191, 255, 0.4); /* Blue shadow - Цвет тени */
+    --gold: #FFD700; /* Золотой цвет для рейтинга */
+}
+
+/* --- LIGHT MODE VARIABLES (Task 3) --- */
+body.light {
+    --primary-bg: #FFFFFF;
+    --secondary-bg: #F0F0F0;
+    --text-main: #1F1F1F;
+    --text-muted: #666666;
+    --border-color: #CCCCCC;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    /* Акцентные цвета остаются синими для сохранения брендинга */
+}
+
+
+/* =========================================
+    1. BASE STYLES & TRANSITIONS
+    ========================================= */
+* {
+    box-sizing: border-box;
+    /* Smooth transitions for all elements */
+    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, transform 0.3s ease;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: var(--primary-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    color: var(--accent); 
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+    2. TYPOGRAPHY & UTILITIES
+    ========================================= */
+.text-accent { color: var(--accent) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+/* Form Message Container (Success/Error) */
+#form-feedback { /* Используем ID из JS для фидбека формы */
+    padding: 10px;
+    border-radius: 8px;
+    margin: 15px auto;
+    max-width: 500px;
+    background: var(--secondary-bg);
+    border: 1px solid var(--accent);
+    text-align: center;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* =========================================
+    3. NAVIGATION & BUTTONS
+    ========================================= */
+.navbar {
+    background: var(--secondary-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+.navbar-brand {
+    color: var(--accent-light) !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.navbar-nav .nav-link {
+    color: var(--text-muted) !important;
+}
+.navbar-nav .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+/* Accent Buttons */
+.btn-accent {
+    /* Gradient: Blue to Lighter Blue */
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+    border: none;
+    color: var(--text-main);
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+.btn-accent:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.btn-outline-accent {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+}
+.btn-outline-accent:hover {
+    background: var(--accent);
+    color: var(--primary-bg); /* Темный фон для текста в Light Mode */
+    filter: invert(100%); /* Трюк для Light Mode */
+}
+
+/* Floating Compare Button */
+#openCompare {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    box-shadow: 0 6px 15px var(--shadow-color);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    /* Pulse in Blue */
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 191, 255, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(0, 191, 255, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 191, 255, 0); }
+}
+
+/* =========================================
+    4. CARDS & SECTIONS
+    ========================================= */
+.bg-panel {
+    background: var(--secondary-bg);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.card {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    border-color: var(--accent);
+}
+
+.lazyload-img {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.lazyload-img.loaded {
+    opacity: 1;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--accent);
+}
+
+.card-text.price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-light);
+}
+.card-text.details {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Анимация входа (для Live Search) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animated-card { 
+    animation: fadeIn 0.5s ease-out forwards; 
+}
+
+/* Dynamic background flash effect */
+.flash-card-effect {
+    box-shadow: 0 0 15px 5px var(--accent-light) !important;
+}
+
+/* =========================================
+    5. RATING STARS & FAVORITES
+    ========================================= */
+
+/* НОВОЕ: Стиль для кнопки Избранное */
+.favorite-btn {
+    font-size: 1rem; 
+    padding: 8px 10px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.favorite-icon {
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+.favorite-btn.active-favorite .favorite-icon {
+    color: red; /* Красное сердце */
+    text-shadow: 0 0 5px red;
+}
+
+
+/* Rating Stars */
+.rating-container {
+    text-align: center;
+    margin-top: 10px;
+}
+.rating {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+.star {
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--border-color); /* Unrated color */
+    transition: transform 0.2s ease, color 0.3s ease;
+}
+
+/* Hover effect logic: applies to current star and its predecessors */
+.star:hover,
+.star:hover ~ .star { 
+    color: var(--accent-light); /* Hover color from theme */
+    transform: scale(1.1);
+}
+
+/* Clicked/Rated state */
+.star.rated {
+    color: var(--gold); /* Gold for actual rating */
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+.rateMsg {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    min-height: 20px;
+}
+
+
+/* =========================================
+    6. POPUP FORM (Contact Page)
+    ========================================= */
+#popupForm {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+}
+#popupForm #popupContent { 
+    background-color: var(--secondary-bg);
+    color: var(--text-main);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 20px var(--shadow-color);
+    animation: fadeIn 0.4s ease-in-out;
+    position: relative;
+}
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.close:hover {
+    color: var(--accent);
+}
+
+/* =========================================
+    7. MODALS (Details & Compare)
+    ========================================= */
+.modal-content {
+    background-color: var(--secondary-bg);
+    color: var(--text-main);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+}
+.modal-header, .modal-footer {
+    border-color: var(--border-color);
+}
+
+/* Compare Table Styling */
+#compareTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+#compareTable th {
+    background-color: var(--accent);
+    color: var(--text-main);
+    padding: 12px 10px;
+    text-align: left;
+}
+#compareTable td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+#compareTable tr:hover td {
+    background-color: #2a2a2a; 
+}
+.remove-car-btn {
+    background-color: var(--accent);
+    color: var(--text-main);
+    border: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    line-height: 1;
+}
+
+/* =========================================
+    8. FORMS & FOOTER
+    ========================================= */
+.form-control {
+    background: #111;
+    border: 1px solid #444;
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+.form-control:focus {
+    background: #111;
+    border-color: var(--accent-light);
+    /* Blue focus shadow */
+    box-shadow: 0 0 0 0.2rem rgba(0, 191, 255, 0.25);
+}
+.light .form-control {
+    background: #FFF;
+    color: var(--text-main);
+}
+.light .form-control:focus {
+     background: #FFF;
+     border-color: var(--accent-light);
+}
+
+::placeholder {
+    color: #666;
+}
+
+footer {
+    background: #0d0d0d; 
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 20px 0;
+}
+.light footer {
+    background: #EFEFEF;
+    color: var(--text-muted);
+}
+
+/* =========================================
+    9. THEME TOGGLE & DATETIME
+    ========================================= */
+#toggleTheme {
+    background: var(--accent-light);
+    color: var(--text-main);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+}
+#toggleTheme:hover {
+    background: var(--accent);
+}
+
+/* Date/Time Display */
+#datetime {
+    font-size: 1rem;
+    color: var(--accent-light);
+    font-weight: 600;
+}
+
+/* =========================================
+    10. MEDIA QUERIES (Responsiveness)
+    ========================================= */
+@media (max-width: 768px) {
+    .card-img-top { height: 180px; }
+    .navbar-brand { font-size: 1.2rem; }
+    #openCompare { padding: 10px 20px; font-size: 1rem; }
+}
+
+@media (max-width: 576px) {
+    .card-img-top { height: 140px; }
+    .btn, .btn-outline-accent { font-size: 0.85rem; padding: 6px 12px; }
+    #compareTable { font-size: 0.8rem; }
+    .card-actions { flex-direction: column; }
+    .card-actions button { width: 100%; }
+}
+
+/* ==========================
+   Catalog filter & grid
+   ========================== */
+.filters-panel {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+.filter-control { min-width: 160px; }
+.grid-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+/* Card tweaks specifically for catalog page */
+.car-card { transition: transform 280ms ease, box-shadow 280ms ease, opacity 280ms ease; }
+.car-card .card-img-top img { transition: transform 450ms cubic-bezier(.2,.9,.2,1), filter 300ms ease; }
+.car-card:hover .card-img-top img { transform: scale(1.06) rotate(0.2deg); filter: saturate(1.08) brightness(1.02); }
+
+.car-desc { color: var(--text-muted); margin-top: 10px; min-height: 2.2em; }
+
+/* subtle entrance animation when revealed by search */
+.animated-card { animation: fadeIn 0.45s ease-out both; }
+
+/* small responsive tweaks */
+@media (max-width: 700px) {
+    .filters-panel { padding: 12px; }
+    .filter-control { flex-basis: 100%; }
+}
+
+/* ==========================
+   Creative Animations
+   - Staggered entrance using --enter-delay
+   - 3D tilt / parallax on pointer move
+   - Image shimmer while loading
+   - Favorite pulse
+   ==========================
+*/
+
+.car-card {
+    /* ensure transform is animate-able and combine with JS-driven transforms */
+    will-change: transform, opacity;
+    --enter-delay: 0ms; /* default */
+}
+
+.car-card { opacity: 0; transform: translateY(18px) scale(0.995); }
+.car-card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: transform 420ms cubic-bezier(.2,.9,.2,1) var(--enter-delay), opacity 420ms ease var(--enter-delay);
+}
+
+/* Tilt effect uses CSS variables set from JS for subtle smoothing fallback */
+.car-card[data-tilt="true"] { transition: transform 120ms ease-out; }
+
+.card-img-top img {
+    transition: transform 520ms cubic-bezier(.2,.9,.2,1), filter 380ms ease;
+    transform-origin: center center;
+    backface-visibility: hidden;
+}
+
+/* shimmer while loading (applies to placeholder src) */
+.lazyload-img {
+    background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.02) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+}
+.lazyload-img.loaded { animation: none; background: none; }
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Favorite pulse animation */
+.favorite-pulse {
+    animation: favoritePop 560ms cubic-bezier(.2,.9,.2,1);
+}
+@keyframes favoritePop {
+    0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,0,0,0)); }
+    40% { transform: scale(1.22); filter: drop-shadow(0 8px 18px rgba(255,0,0,0.18)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,0,0,0)); }
+}
+
+/* small sparkle using pseudo-element on the favorite icon */
+.favorite-icon.sparkle::after {
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0));
+    transform: translate(-50%, -50%) scale(0);
+    left: 10px; top: -6px;
+    border-radius: 50%;
+    animation: sparkle 560ms ease-out forwards;
+}
+@keyframes sparkle {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    50% { transform: translate(-40%, -60%) scale(1.4); opacity: 0.9; }
+    100% { transform: translate(0, -90%) scale(0); opacity: 0; }
+}
+
+/* ==================================================
+   Enhanced blog, article and catalog polish
+   - Keeps the same dark graphite + electric blue palette
+   - Adds refined spacing, rounded corners, shadows and hover states
+   - Improves readability for article pages and blog cards
+   ================================================== */
+
+/* Layout container tuning */
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Header / Nav subtle upgrade used by article pages */
+.site-header {
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 0;
+}
+.site-header .nav { display:flex; gap:18px; align-items:center; }
+.site-header .logo {
+    color: var(--accent);
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+.site-header a { color: var(--text-muted); text-decoration: none; }
+.site-header a:hover { color: var(--accent-light); }
+
+/* Article page styles */
+.article-page article {
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.02);
+}
+.article-page h1 { font-size: 2rem; margin-bottom: 8px; color: var(--accent); }
+.article-page .post-meta { color: var(--text-muted); margin-bottom: 14px; }
+.article-hero { width: 100%; height: 420px; object-fit: cover; border-radius: 10px; display:block; margin: 18px 0; border: 1px solid var(--border-color); }
+.article-page p { color: var(--text-main); font-size: 1.05rem; line-height: 1.75; }
+
+/* Article figure/caption styling */
+.article-figure { margin: 18px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.article-figure img.article-hero { max-height: 520px; width: 100%; max-width: 900px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+.article-figure figcaption { color: var(--text-muted); font-size: 0.9rem; margin-top: 8px; text-align: center; }
+
+/* Blog grid / post cards */
+.article-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 18px; }
+@media (min-width: 720px) {
+    .article-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.blog-post-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+    border: 1px solid rgba(255,255,255,0.02);
+    transition: transform 320ms cubic-bezier(.2,.9,.2,1), box-shadow 320ms ease, border-color 320ms ease;
+}
+.blog-post-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,0.6), 0 2px 12px rgba(0,191,255,0.06); border-color: var(--accent); }
+
+.post-card-img { width: 190px; height: 120px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color); flex-shrink: 0; }
+.post-card-body { padding-right: 8px; }
+.post-card-body h3 { margin: 0 0 6px 0; font-size: 1.05rem; color: var(--text-main); }
+.post-card-body .post-meta { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+.post-card-body p { margin: 0 0 10px 0; color: var(--text-muted); }
+
+.read-more.btn { display:inline-block; background: linear-gradient(90deg,var(--accent) 0%, var(--accent-light) 100%); color: var(--primary-bg); padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 800; box-shadow: 0 8px 22px rgba(0,191,255,0.12); }
+.read-more.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 34px rgba(0,191,255,0.18); }
+
+/* Make the whole card clickable via JS if desired while keeping the button semantic */
+.blog-post-card.clickable { cursor: pointer; }
+
+/* Filters panel polish */
+.filters-panel {
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03));
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+.filters-panel .filter-control { display:flex; flex-direction: column; gap:8px; margin-bottom: 10px; }
+.filter-control label { color: var(--text-muted); font-weight: 600; }
+.filter-control input, .filter-control select { padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2a2a; background: #111; color: var(--text-main); }
+
+/* Small visual helpers */
+.tag { background: rgba(0,191,255,0.08); color: var(--accent-light); padding: 6px 10px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+
+/* Polished CTA for Back links */
+.btn { display:inline-block; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+
+/* Improve footer contrast slightly */
+footer { background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.35)); }
+
+/* Accessibility: focus styles */
+a:focus, .btn:focus, .read-more.btn:focus { outline: 3px solid rgba(30,144,255,0.14); outline-offset: 2px; }
+
